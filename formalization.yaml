@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: "Almost disjoint families with no singleton intersections have Property B"
+  description: >-
+    Let X and I be arbitrary sets. Consider a family of countable
+    subsets of X indexed by I, each containing at least two
+    elements. Suppose that for any two distinct indices in I, the
+    corresponding sets have a finite intersection that is not a
+    singleton. Then there exists a 2-colouring of the elements of X
+    such that no set in the family is monochromatic.
+  authors:
+    - name: "Jared León"
+      orcid: "0000-0001-5697-8188"
+  license: Apache-2.0
+  responsible_maintainers:
+    - name: "Jared León"
+      orcid: "0000-0001-5697-8188"
+
+classification:
+  arxiv: [math.CO, math.LO]
+  msc2020: ["05C15", "03E05", "05D10"]
+
+sources:
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+    - Paul Erdős
+    id: "https://doi.org/10.1090/conm/065/891250"
+    location: "https://www.renyi.hu/~p_erdos/1987-28.pdf"
+    type: "manuscript"
+    relationship: "background"
+    note: >-
+      Problem 12.
+  - title: 'Erdős Problem #602'
+    authors:
+    - Thomas F. Bloom
+    type: web
+    relationship: background
+    id: "https://www.erdosproblems.com/602"
+    location: "https://www.erdosproblems.com/602"
+    note: >-
+      Problem page tracking Erdős Problem 602.
+  - title: "Almost disjoint families with no singleton intersections have Property B"
+    authors:
+      - name: "Jared León"
+        orcid: "0000-0001-5697-8188"
+    id: "https://doi.org/10.48550/arXiv.2612.39222"
+    type: "manuscript"
+    relationship: "formalizes"
+    note: >-
+      This is the source being formalised. This source is an
+      expository note of a previously available formalisation.
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos602.erdos_602.lean"
+    relationship: "builds-on"
+    note: >-
+      Earlier formalisation cited in the source manuscript as the
+      origin of the proof.
+
+status:
+  scope: >-
+    Complete, with no unproved steps. Nothing is assumed from the
+    literature. The theorem is proved from Mathlib alone.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI ChatGPT"
+      tool_setup: >-
+        Responsible for writing substantially all of the repository’s
+        Lean source code under the author's guidance and review. This
+        involved choosing the Lean formalisations and devising the
+        certificate machinery. The author established the targets,
+        supplied the underlying informal proofs and phased roadmaps,
+        made the overarching mathematical decisions, and reviewed the
+        output throughout.
+
+fidelity:
+  divergences: >-
+    The proof uses Zorn's lemma instead of transfinite induction.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jared León"
+  notes: >-
+    The author oversaw and reviewed the development as it
+    progressed. No external or independent review has been conducted,
+    and the Lean source code has not been read by other
+    mathematicians. Correctness is instead established mechanically:
+    Lean checks every inference step, while
+    scripts/verify-comparator.sh validates trust assumptions.
+
+alignment:
+  namespace: "AlmostDisjointPropertyB"
+  statements:
+    - source: Theorem 1.1
+      lean: "AlmostDisjointPropertyB.main_result"
+      module: "Solution"
+      status: "proved"
